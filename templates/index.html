@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard | TaskFlow{% endblock %}
+{% block content %}
+<div class="welcome-row">
+  <div><div class="eyebrow">YOUR PERSONAL WORKSPACE</div><h1>Good day, {{ session.get('user_name') }} <span>✦</span></h1><p class="subtitle">A little progress each day adds up to big results. Let's get things done.</p></div>
+  <div class="date-chip"><span>◷</span> Your personal dashboard</div>
+</div>
+<div class="stats-grid">
+  <article class="stat-card"><div class="stat-top"><span class="stat-icon purple">▤</span><span class="stat-caption">ALL YOUR TASKS</span></div><div class="stat-number">{{ total }}</div><div class="stat-bottom">Tasks in your workspace</div></article>
+  <article class="stat-card"><div class="stat-top"><span class="stat-icon orange">◷</span><span class="stat-caption">TO DO</span></div><div class="stat-number">{{ pending }}</div><div class="stat-bottom">Waiting to be completed</div></article>
+  <article class="stat-card"><div class="stat-top"><span class="stat-icon green">✓</span><span class="stat-caption">COMPLETED</span></div><div class="stat-number">{{ completed }}</div><div class="stat-bottom">Tasks you have finished</div></article>
+</div>
+<div class="content-grid">
+  <section class="panel add-panel">
+    <div class="panel-heading"><div><div class="eyebrow">MAKE IT HAPPEN</div><h2>Add a new task</h2></div><span class="heading-icon">＋</span></div>
+    <form action="{{ url_for('add_task') }}" method="POST" class="task-form">
+      <label for="title">Task title <span>*</span></label><input id="title" name="title" type="text" placeholder="e.g. Complete mathematics assignment" required maxlength="150">
+      <label for="description">Description <small>(optional)</small></label><textarea id="description" name="description" rows="3" placeholder="Add a few details about this task..."></textarea>
+      <label for="due_date">Due date <small>(optional)</small></label><input id="due_date" name="due_date" type="date">
+      <button class="primary-button" type="submit">＋ &nbsp; Add task</button>
+    </form>
+  </section>
+  <section class="panel tasks-panel">
+    <div class="panel-heading task-heading"><div><div class="eyebrow">YOUR TO-DO LIST</div><h2>My tasks <span class="count-pill">{{ total }}</span></h2></div><span class="list-symbol">☷</span></div>
+    {% if tasks %}
+      <div class="task-list">
+      {% for task in tasks %}
+        <article class="task-item {% if task.completed %}is-complete{% endif %}">
+          <form action="{{ url_for('toggle_task', task_id=task.id) }}" method="POST"><button class="check-button" type="submit" aria-label="Toggle completion">{% if task.completed %}✓{% endif %}</button></form>
+          <div class="task-info"><div class="task-title">{{ task.title }}</div>{% if task.description %}<p>{{ task.description }}</p>{% endif %}<div class="task-meta">{% if task.due_date %}<span>◷ {{ task.due_date }}</span>{% endif %}<span class="task-status {% if task.completed %}done{% else %}pending{% endif %}">{% if task.completed %}Completed{% else %}Pending{% endif %}</span></div></div>
+          <div class="task-actions"><a class="action-link edit" href="{{ url_for('edit_task', task_id=task.id) }}">Edit</a><form action="{{ url_for('delete_task', task_id=task.id) }}" method="POST" onsubmit="return confirm('Delete this task?');"><button class="action-link delete" type="submit">Delete</button></form></div>
+        </article>
+      {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><div class="empty-icon">✦</div><h3>Your task list is clear</h3><p>Add your first task using the form. You've got this!</p></div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

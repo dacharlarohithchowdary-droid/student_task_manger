@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Edit Task | TaskFlow{% endblock %}
+{% block page_name %}Edit task{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><div class="eyebrow">UPDATE YOUR WORKSPACE</div><h1>Edit task <span>✎</span></h1><p class="subtitle">Make changes to your task details below.</p></div></div>
+<section class="panel edit-panel"><div class="panel-heading"><div><div class="eyebrow">TASK DETAILS</div><h2>Update your task</h2></div></div>
+<form method="POST" class="task-form">
+<label for="title">Task title <span>*</span></label><input id="title" name="title" type="text" value="{{ task.title }}" required maxlength="150">
+<label for="description">Description <small>(optional)</small></label><textarea id="description" name="description" rows="4">{{ task.description or '' }}</textarea>
+<label for="due_date">Due date <small>(optional)</small></label><input id="due_date" name="due_date" type="date" value="{{ task.due_date or '' }}">
+<div class="form-actions"><button class="primary-button" type="submit">Save changes</button><a class="secondary-button" href="{{ url_for('dashboard') }}">Cancel</a></div>
+</form></section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Student Registration | TaskFlow{% endblock %}
+{% block page_name %}Registration{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-intro"><div class="eyebrow">GET STARTED</div><h1>Create your own space.</h1><p class="subtitle">Sign up to organise your assignments, plan your day and track your progress.</p></div>
+  <section class="panel auth-card">
+    <div class="auth-card-icon">✦</div><div class="eyebrow">JOIN TASKFLOW</div><h2>Create student account</h2><p class="auth-help">Your dashboard and tasks will be private to your account.</p>
+    <form method="POST" class="task-form auth-form">
+      <label for="name">Full name</label><input id="name" name="name" type="text" placeholder="Enter your name" autocomplete="name" maxlength="80" required>
+      <label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+      <label for="password">Password</label><input id="password" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
+      <label for="confirm_password">Confirm password</label><input id="confirm_password" name="confirm_password" type="password" placeholder="Enter password again" autocomplete="new-password" minlength="8" required>
+      <button class="primary-button" type="submit">Create my account &nbsp; →</button>
+    </form>
+    <div class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Log in</a></div>
+  </section>
+</div>
+{% endblock %}
